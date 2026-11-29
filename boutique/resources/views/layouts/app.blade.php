@@ -72,24 +72,38 @@ td,th{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line)}
 .btn-add{position:absolute;right:14px;bottom:14px;padding:9px 18px;font-size:14px}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 0}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.hero-art{display:none}.hero h1{font-size:36px}.filtre-id{border:0}.filtre-bar{margin:-20px 0 8px}}
+
+/* --- version sobre : cartes, filtres et boutons --- */
+.sec-head .ico{display:none}
+.produits{grid-template-columns:repeat(auto-fill,minmax(380px,1fr))}
+.pcard{flex-wrap:nowrap}
+.pinfo{flex:1;min-width:0;padding-bottom:0}
+.btn-add{position:static;margin-left:auto;flex:0 0 auto;white-space:nowrap}
+.thumb{flex:0 0 110px;height:110px}
+.filtre-bar{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:end}
+.filtre-champs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.filtre-bar .btn,.filtre-bar button{padding:12px 24px;height:46px}
+.filtre-id{align-self:center}
+.tagline{font-style:normal}
+@media(max-width:1000px){.filtre-bar{grid-template-columns:1fr}.filtre-champs{grid-template-columns:repeat(2,minmax(0,1fr))}.produits{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header class="top"><nav class="nav">
-  <a class="brand" href="{{ url('/produits') }}"><span class="logo">🏃</span>Ambam<b>Sport</b></a>
-  <a class="pill {{ request()->is('produit*') || request()->is('/') ? 'on' : '' }}" href="{{ url('/produits') }}">🏠 Boutique</a>
+  <a class="brand" href="{{ url('/produits') }}"><span class="logo">A</span>Ambam<b>Sport</b></a>
+  <a class="pill {{ request()->is('produit*') || request()->is('/') ? 'on' : '' }}" href="{{ url('/produits') }}"> Boutique</a>
   @auth
-    @if(Route::has('panier.index'))<a class="pill" href="{{ route('panier.index') }}">🛒 Panier</a>@endif
-    @if(Route::has('commandes.index'))<a class="pill" href="{{ route('commandes.index') }}">📦 Mes commandes</a>@endif
-    <a class="pill" href="{{ route('profil') }}">👤 Profil</a>
+    @if(Route::has('panier.index'))<a class="pill" href="{{ route('panier.index') }}"> Panier</a>@endif
+    @if(Route::has('commandes.index'))<a class="pill" href="{{ route('commandes.index') }}"> Mes commandes</a>@endif
+    <a class="pill" href="{{ route('profil') }}"> Profil</a>
     @if(Auth::user()->estAdmin() && Route::has('admin.produits'))
       <a class="pill" href="{{ route('admin.produits') }}">Produits (admin)</a>
       <a class="pill" href="{{ route('admin.commandes') }}">Commandes (admin)</a>
     @endif
     <form method="POST" action="{{ route('deconnexion') }}">@csrf<button class="pill red" type="submit">Déconnexion</button></form>
   @else
-    <a class="pill" href="{{ route('login') }}">🔑 Connexion</a>
-    <a class="pill red" href="{{ route('inscription') }}">✏️ Inscription</a>
+    <a class="pill" href="{{ route('login') }}"> Connexion</a>
+    <a class="pill red" href="{{ route('inscription') }}"> Inscription</a>
   @endauth
 </nav></header>
 <main>

@@ -15,7 +15,7 @@
 </table>
 
 <form class="card" method="GET" action="{{ route('commande.recap') }}">
-  <label for="adresse_id">📍 Adresse de livraison</label>
+  <label for="adresse_id"> Adresse de livraison</label>
   <select id="adresse_id" name="adresse_id" onchange="this.form.submit()">
     @foreach($adresses as $a)
       <option value="{{ $a->id }}" @selected($a->id == $adresse->id)>{{ $a->nom_destinataire }} — {{ $a->quartier }} {{ $a->ville }}</option>
