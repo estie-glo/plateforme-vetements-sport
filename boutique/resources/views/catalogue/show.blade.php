@@ -3,7 +3,7 @@
 @section('contenu')
 @php
   $panierPret = Route::has('panier.ajouter');
-  $emoji = ['Ballons' => '⚽', 'Chaussures' => '👟', 'Maillots' => '👕', 'Survêtements' => '🧥'][$produit->categorie->nom] ?? '🏅';
+  $emoji = ['Ballons' => '', 'Chaussures' => '', 'Maillots' => '', 'Survêtements' => ''][$produit->categorie->nom] ?? '';
 @endphp
 <p><a href="{{ url('/produits') }}">← Retour aux produits</a></p>
 <div style="display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start">

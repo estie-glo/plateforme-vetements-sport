@@ -12,8 +12,8 @@
     <label for="methode">Moyen de paiement</label>
     <select id="methode" name="methode">
       <option value="">— Choisir —</option>
-      <option value="orange_money" @selected(old('methode') === 'orange_money')>🟠 Orange Money</option>
-      <option value="mtn_momo" @selected(old('methode') === 'mtn_momo')>🟡 MTN MoMo</option>
+      <option value="orange_money" @selected(old('methode') === 'orange_money')> Orange Money</option>
+      <option value="mtn_momo" @selected(old('methode') === 'mtn_momo')> MTN MoMo</option>
     </select>
     <label for="telephone">Numéro de téléphone (ex : 677123456)</label>
     <input id="telephone" name="telephone" value="{{ old('telephone') }}" inputmode="numeric">

@@ -3,7 +3,7 @@
 @section('contenu')
 <h1>Mon panier</h1>
 @if($lignes->isEmpty())
-  <div class="vide"><div style="font-size:52px">🛒</div><p>Ton panier est vide.</p><a class="btn" href="{{ url('/produits') }}">Voir les produits</a></div>
+  <div class="vide"><div style="font-size:52px"></div><p>Ton panier est vide.</p><a class="btn" href="{{ url('/produits') }}">Voir les produits</a></div>
 @else
   @foreach($lignes as $l)
     <div class="card" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:12px 0">

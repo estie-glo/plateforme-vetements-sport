@@ -2,7 +2,7 @@
 @section('titre', 'Connexion')
 @section('contenu')
 <div style="max-width:440px;margin:30px auto">
-  <h1 style="text-align:center">Content de te revoir 👋</h1>
+  <h1 style="text-align:center">Content de te revoir </h1>
   <form class="card" method="POST" action="{{ route('login') }}">
     @csrf
     <label for="email">E-mail</label><input id="email" type="email" name="email" value="{{ old('email') }}">

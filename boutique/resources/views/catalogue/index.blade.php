@@ -3,16 +3,16 @@
 @section('contenu')
 @php
   $heroF = glob(public_path('images/hero.*'))[0] ?? null;
-  $emojiCat = ['Ballons' => '⚽', 'Chaussures' => '👟', 'Maillots' => '👕', 'Survêtements' => '🧥'];
-  $emojiSport = ['Football' => '⚽', 'Basketball' => '🏀', 'Handball' => '🤾', 'Volleyball' => '🏐', 'Tennis' => '🎾'];
+  $emojiCat = ['Ballons' => '', 'Chaussures' => '', 'Maillots' => '', 'Survêtements' => ''];
+  $emojiSport = ['Football' => '', 'Basketball' => '', 'Handball' => '', 'Volleyball' => '', 'Tennis' => ''];
 @endphp
 <section class="hero">
   <div class="hero-text">
     <h1>Nos <em>produits</em></h1>
     <p>Découvrez notre large gamme d'équipements sportifs</p>
-    <span class="tagline">🏆 Sport • Performance • Passion</span>
+    <span class="tagline"> Sport • Performance • Passion</span>
   </div>
-  <div class="hero-art" @if($heroF) style="background-image:url('{{ asset('images/'.basename($heroF)) }}')" @endif>@unless($heroF)⚽@endunless</div>
+  <div class="hero-art" @if($heroF) style="background-image:url('{{ asset('images/'.basename($heroF)) }}')" @endif>@unless($heroF)@endunless</div>
 </section>
 
 <form class="filtre-bar" method="GET" action="{{ url('/produits') }}" autocomplete="off">
@@ -39,18 +39,18 @@
 <p class="muted" style="margin:18px 4px 0">{{ $total }} produit{{ $total > 1 ? 's' : '' }} trouvé{{ $total > 1 ? 's' : '' }}</p>
 
 @forelse($groupes as $cat => $produits)
-  <div class="sec-head"><span class="bar"></span><span class="ico">{{ $emojiCat[$cat] ?? '🏅' }}</span><h2>{{ $cat }}</h2><span class="ligne"></span></div>
+  <div class="sec-head"><span class="bar"></span><span class="ico">{{ $emojiCat[$cat] ?? '' }}</span><h2>{{ $cat }}</h2><span class="ligne"></span></div>
   <div class="produits">
     @foreach($produits as $p)
       @php $f = glob(public_path('images/produits/'.$p->id.'.*'))[0] ?? null; @endphp
       <div class="pcard">
-        <a class="thumb" href="{{ url('/produit/'.$p->id) }}" @if($f) style="background-image:url('{{ asset('images/produits/'.basename($f)) }}')" @endif>@unless($f){{ $emojiCat[$cat] ?? '🏅' }}@endunless</a>
+        <a class="thumb" href="{{ url('/produit/'.$p->id) }}" @if($f) style="background-image:url('{{ asset('images/produits/'.basename($f)) }}')" @endif>@unless($f){{ $emojiCat[$cat] ?? '' }}@endunless</a>
         <div class="pinfo">
           <a class="pname" href="{{ url('/produit/'.$p->id) }}">{{ $p->nom }}</a>
-          <span class="tag">{{ $emojiSport[$p->sport] ?? '🏅' }} {{ $p->sport }}</span>
+          <span class="tag">{{ $emojiSport[$p->sport] ?? '' }} {{ $p->sport }}</span>
           <div class="pprice">{{ number_format($p->prix, 0, ',', ' ') }} FCFA</div>
         </div>
-        <a class="btn btn-add" href="{{ url('/produit/'.$p->id) }}">🛒 Ajouter</a>
+        <a class="btn btn-add" href="{{ url('/produit/'.$p->id) }}"> Ajouter</a>
       </div>
     @endforeach
   </div>
